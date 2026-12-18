@@ -1,0 +1,79 @@
+@model List<AzaleaDrinks.Models.CartItem>
+@{
+    ViewBag.Title = "Hóa đơn";
+}
+<section class="pageintro invoice-intro">
+    <div class="eyebrow">ORDER CONFIRMED</div>
+    <h1>Đặt hàng thành công!</h1>
+    <p>Cảm ơn bạn đã lựa chọn Azalea Drinks.</p>
+</section>
+<section class="section">
+    <div class="container">
+        <div class="receipt">
+            <div class="receipt-header">
+                <div class="receipt-logo">Azalea Drinks</div>
+                <div class="receipt-subtitle">
+                    TASTE OF HAPPINESS
+                </div>
+                <div class="success-icon">✓</div>
+                <h2>Hóa đơn thanh toán</h2>
+                <p>Đơn hàng của bạn đã được xác nhận.</p>
+            </div>
+            <div class="receipt-info">
+                <div>
+                    <span>Mã hóa đơn</span>
+                    <strong>#@ViewBag.InvoiceId</strong>
+                </div>
+                <div>
+                    <span>Ngày đặt hàng</span>
+                    <strong>@DateTime.Now.ToString("dd/MM/yyyy")</strong>
+                </div>
+                <div>
+                    <span>Trạng thái</span>
+                    <strong class="paid">Đã xác nhận</strong>
+                </div>
+            </div>
+            <div class="receipt-products">
+                <h3>Chi tiết đơn hàng</h3>
+                @foreach (var item in Model)
+                {
+                    <div class="receipt-item">
+                        <div class="receipt-item-info">
+                            <strong>@item.Name</strong>
+                            <span>
+                                @item.Quantity x @item.Price.ToString("N0")đ
+                            </span>
+                        </div>
+                        <strong class="item-total">
+                            @item.LineTotal.ToString("N0")đ
+                        </strong>
+                    </div>
+                }
+            </div>
+            <div class="receipt-total">
+                <div>
+                    <span>Tổng thanh toán</span>
+                    <strong>
+                        @(((decimal)ViewBag.Total).ToString("N0"))đ
+                    </strong>
+                </div>
+            </div>
+            <div class="receipt-thank">
+                <h3>Cảm ơn bạn đã mua hàng ♡</h3>
+                <p>
+                    Azalea Drinks hy vọng những thức uống của chúng mình
+                    sẽ mang đến cho bạn một ngày thật ngọt ngào.
+                </p>
+            </div>
+            <div class="receipt-actions">
+                <button class="btn" onclick="window.print()">
+                    In hóa đơn
+                </button>
+                <a class="btn btn-light"
+                   href="@Url.Action("Index", "Product")">
+                    Tiếp tục mua sắm
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

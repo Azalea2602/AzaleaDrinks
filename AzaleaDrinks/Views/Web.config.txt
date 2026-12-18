@@ -1,0 +1,7 @@
+<!-- Nội dung tham khảo: template MVC5 thường đã có Views/Web.config. Đảm bảo namespace Razor gồm: -->
+<add namespace="System" />
+<add namespace="System.Collections.Generic" />
+<add namespace="System.Linq" />
+<add namespace="System.Web.Mvc" />
+<add namespace="System.Web.Mvc.Html" />
+<add namespace="System.Web.Routing" />

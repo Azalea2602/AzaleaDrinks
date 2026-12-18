@@ -1,0 +1,39 @@
+@{
+    ViewBag.Title = "Đăng ký";
+}
+
+<section class="auth-section">
+    <div class="auth-card">
+        <div class="auth-logo">AZALEA</div>
+        <div class="auth-subtitle">DRINKS · TASTE OF HAPPINESS</div>
+        <h1>Tạo tài khoản</h1>
+        <p class="auth-desc">Tham gia Azalea để khám phá những thức uống yêu thích.</p>
+        @if (ViewBag.Error != null)
+        {
+            <div class="auth-alert">@ViewBag.Error</div>
+        }
+        <form method="post">
+            <div class="auth-field">
+                <label>Họ và tên</label>
+                <input name="name" placeholder="Nhập họ và tên" required />
+            </div>
+            <div class="auth-field">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Nhập email" required />
+            </div>
+            <div class="auth-field">
+                <label>Mật khẩu (ít nhất 6 ký tự)</label>
+                <input type="password" name="password" minlength="6" placeholder="Tạo mật khẩu" required />
+            </div>
+            <div class="auth-field">
+                <label>Nhập lại mật khẩu</label>
+                <input type="password" name="confirm" minlength="6" placeholder="Nhập lại mật khẩu" required />
+            </div>
+            <button type="submit" class="auth-btn">Tạo tài khoản</button>
+        </form>
+        <div class="auth-bottom">
+            Đã có tài khoản?
+            <a href="@Url.Action("Login", "Account")">Đăng nhập</a>
+        </div>
+    </div>
+</section>

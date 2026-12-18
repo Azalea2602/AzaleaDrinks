@@ -1,0 +1,24 @@
+@{ViewBag.Title="Liên hệ";}
+<section class="pageintro">
+    <div class="eyebrow">Say hello</div>
+    <h1>Liên hệ Azalea</h1>
+    <p>Chúng mình luôn sẵn sàng lắng nghe.</p>
+    </section>
+<section class="content container">
+    <div class="detail"><div>
+        <h2>Gửi lời nhắn cho chúng mình</h2>
+        <p>Hotline: 0900 123 456</p>
+        <p>Email: hello@azalea.example</p>
+        <p>Địa chỉ: TP. Hồ Chí Minh</p>
+        <p>Thời gian: 09:00 – 21:30 mỗi ngày</p>
+         </div>
+    <div>@if(ViewBag.Sent==true){
+        <div class="alert">Cảm ơn bạn đã gửi lời nhắn!</div>}
+    <form method="post">
+        <div class="field"><label>Họ tên</label><input name="name" required /></div>
+        <div class="field"><label>Email</label><input type="email" name="email" required /></div>
+        <div class="field"><label>Lời nhắn</label><textarea name="message" required></textarea></div>
+        <button class="btn" type="submit">Gửi lời nhắn</button></form>
+        </div>
+        </div>
+</section>

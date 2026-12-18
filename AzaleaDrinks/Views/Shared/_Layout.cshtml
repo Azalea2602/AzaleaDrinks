@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Azalea Drinks</title>
+    <link href="@Url.Content("~/Content/site.css")" rel="stylesheet" />
+    <script src="@Url.Content("~/Scripts/site.js")" defer></script>
+</head>
+<body>
+    <!-- Thông báo đầu trang -->
+    <div class="topnote">
+        Một chút ngọt ngào gửi đến bạn • Miễn phí giao hàng cho đơn từ 99K
+    </div>
+    <!-- Header -->
+    <header class="header">
+        <div class="container navrow">
+            <a class="brand" href="@Url.Action("Index", "Home")">
+                Azalea
+                <small>DRINKS · TASTE OF HAPPINESS</small>
+            </a>
+            <!-- Menu điều hướng -->
+            <nav class="navlinks">
+                <a href="@Url.Action("Index", "Home")">
+                    Trang chủ
+                </a>
+                <a href="@Url.Action("Index", "Product")">
+                    Menu
+                </a>
+                <a href="@Url.Action("Promotions", "Home")">
+                    Khuyến mãi
+                </a>
+                <a href="@Url.Action("About", "Home")">
+                    Giới thiệu
+                </a>
+                <a href="@Url.Action("Contact", "Home")">
+                    Liên hệ
+                </a>
+                <a href="@Url.Action("Index", "Cart")">
+                    Giỏ hàng
+                </a>
+                @if (Session["UserId"] != null)
+                {
+                    <a href="@Url.Action("Logout", "Account")">
+                        Đăng xuất
+                    </a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Account")">
+                        Đăng nhập
+                    </a>
+                }
+            </nav>
+        </div>
+    </header>
+    <!-- Nội dung từng trang -->
+    @RenderBody()
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footergrid">
+            <div>
+                <div class="footerbrand">
+                    Azalea Drinks
+                </div>
+                <p>
+                    Đời thiếu Azalea, hồn bay một nửa.<br />
+                    Một góc nhỏ dành cho những ly nước và niềm vui mỗi ngày.
+                </p>
+            </div>
+            <div>
+                <strong>Khám phá</strong>
+                <a href="@Url.Action("Index", "Product")">
+                    Menu đồ uống
+                </a>
+                <a href="@Url.Action("Promotions", "Home")">
+                    Khuyến mãi
+                </a>
+                <a href="@Url.Action("About", "Home")">
+                    Về Azalea
+                </a>
+            </div>
+            <div>
+                <strong>Liên hệ</strong>
+                <p>
+                    Hotline: 0900 123 456<br />
+                    Email: hello@azalea.example<br />
+                    TP. Hồ Chí Minh
+                </p>
+            </div>
+        </div>
+        <!-- Copyright -->
+        <div class="container"
+             style="padding-top: 20px; border-top: 1px solid #574563; margin-top: 25px; color: #bfb2cd; font-size: 12px">
+            © 2026 Azalea Drinks · Website đồ án Lập trình Web
+        </div>
+    </footer>
+</body>
+</html>

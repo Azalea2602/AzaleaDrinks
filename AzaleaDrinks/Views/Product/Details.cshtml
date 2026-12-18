@@ -1,0 +1,16 @@
+@model AzaleaDrinks.Product
+@{ViewBag.Title=Model.Name;}
+<section class="pageintro">
+    <div class="eyebrow">A cup just for you</div>
+    <h1>Chi tiết đồ uống</h1></section>
+<section class="content container">
+    <div class="detail"><div class="detailart">🥤</div>
+    <div><div class="eyebrow">Azalea signature</div>
+        <h1>@Model.Name</h1>
+        <div class="price" style="font-size:24px">@Model.Price.ToString("N0")đ</div>
+        <p>@Model.Description</p>
+        <form method="post" action="@Url.Action("Add","Cart")"><input type="hidden" name="id" value="@Model.ProductId"/>
+        <button class="btn" type="submit">Thêm vào giỏ hàng</button></form>
+        <p><a class="btn secondary" href="@Url.Action("Index","Cart")">Xem giỏ hàng</a></p>
+        <a href="@Url.Action("Index","Product")">← Quay lại menu</a></div></div>
+</section>

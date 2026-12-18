@@ -1,0 +1,125 @@
+@inherits System.Web.Mvc.WebViewPage
+@using AzaleaDrinks
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    ViewBag.Title = "Trang chủ";
+    var products = ViewBag.Featured as List<AzaleaDrinks.Product>;
+}
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <div class="eyebrow">
+                Azalea Drinks · Taste of happiness
+            </div>
+            <h1>
+                Một chút ngọt ngào,<br />
+                một ngày tươi mới.
+            </h1>
+            <p>
+                Nhấp một ngụm yêu thích, chậm lại một chút
+                và để ngày hôm nay trở nên dịu dàng hơn.
+            </p>
+            <a class="btn" href="@Url.Action("Index", "Product")">
+                Khám phá menu&nbsp; ↗
+            </a>
+        </div>
+        <div class="hero-art">
+            <div class="floating float1">
+                ☁️ Dịu dàng mỗi ngày
+            </div>
+            <div class="cup">
+                <div class="cupbubble">
+                    ● ● ● ● ●
+                </div>
+            </div>
+            <div class="floating float2">
+                Made with love ♡
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section">
+    <div class="container">
+        <div class="sectionhead">
+            <div class="eyebrow">
+                Made for your little break
+            </div>
+            <h2>Những món được yêu thích</h2>
+            <p>Chọn một hương vị, chọn một tâm trạng.</p>
+        </div>
+        <div class="grid">
+            @if (products != null)
+            {
+                foreach (var p in products)
+                {
+                    <article class="card">
+                        <a href="@Url.Action("Details", "Product", new { id = p.ProductId })">
+                            @{
+                                string imageUrl = "";
+
+                                if (p.Name.Contains("Matcha Latte"))
+                                {
+                                    imageUrl = "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=700";
+                                }
+                                else if (p.Name.Contains("Trà sữa truyền thống"))
+                                {
+                                    imageUrl = "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=700";
+                                }
+                                else if (p.Name.Contains("Trà đào"))
+                                {
+                                    imageUrl = "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700";
+                                }
+                                else if (p.Name.Contains("Matcha đá xay"))
+                                {
+                                    imageUrl = "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=700";
+                                }
+                                else if (p.Name.Contains("trân châu"))
+                                {
+                                    imageUrl = "https://images.unsplash.com/photo-1558857563-b371033873b8?w=700";
+                                }
+                                else
+                                {
+                                    imageUrl = "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700";
+                                }
+                            }
+
+                            <img class="product-image" src="@imageUrl" alt="@p.Name" />
+                        </a>
+                        <div class="cardbody">
+                            <h3>@p.Name</h3>
+                            <p>@p.Description</p>
+                            <div class="cardfoot">
+                                <span class="price">
+                                    @p.Price.ToString("N0")đ
+                                </span>
+                                <a class="btn small"
+                                   href="@Url.Action("Details", "Product", new { id = p.ProductId })">
+                                    Xem món
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                }
+            }
+        </div>
+    </div>
+</section>
+<section class="section">
+    <div class="container banner">
+        <div>
+            <div class="eyebrow">
+                Sweet deal for you
+            </div>
+            <h2>
+                Niềm vui nhân đôi,<br />
+                ưu đãi cũng vậy!
+            </h2>
+            <p>Khám phá những ưu đãi đang chờ bạn.</p>
+        </div>
+        <a class="btn" href="@Url.Action("Promotions", "Home")">
+            Xem ưu đãi
+        </a>
+    </div>
+</section>

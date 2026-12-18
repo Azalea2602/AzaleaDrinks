@@ -1,0 +1,49 @@
+@model List<AzaleaDrinks.Product>
+
+@{
+    ViewBag.Title = "Menu";
+}
+
+<section class="pageintro">
+    <div class="eyebrow">Our menu</div>
+    <h1>Menu đồ uống</h1>
+    <p>Hương vị dành riêng cho khoảnh khắc của bạn.</p>
+</section>
+<section class="content container">
+    <form class="searchbar" method="get">
+        <input name="q" value="@ViewBag.Keyword" placeholder="Tìm món bạn yêu thích..." />
+        <button class="btn" type="submit">Tìm kiếm</button>
+    </form>
+    <div class="grid">
+        @foreach (var p in Model)
+        {
+            <article class="card">
+                <a href="@Url.Action("Details", "Product", new { id = p.ProductId })">
+                    <div class="product-art">🥤</div>
+                </a>
+                <div class="cardbody">
+                    <h3>@p.Name</h3>
+                    <p>@p.Description</p>
+                    <div class="cardfoot">
+                        <span class="price">@p.Price.ToString("N0")đ</span>
+                        <a class="btn small"
+                           href="@Url.Action("Details", "Product", new { id = p.ProductId })">
+                            Chi tiết
+                        </a>
+                    </div>
+                    <form method="post" action="@Url.Action("Add", "Cart")">
+                        <input type="hidden" name="id" value="@p.ProductId" />
+                        <button type="submit" class="btn" style="width:100%; margin-top:12px;">
+                            Thêm vào giỏ hàng
+                        </button>
+                    </form>
+                </div>
+            </article>
+        }
+    </div>
+    <p style="text-align:center; margin-top:30px">
+        <a class="btn secondary" href="@Url.Action("Index", "Cart")">
+            Xem giỏ hàng
+        </a>
+    </p>
+</section>
